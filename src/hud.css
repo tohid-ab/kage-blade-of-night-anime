@@ -1,0 +1,512 @@
+#game {
+  direction: ltr;
+  touch-action: none;
+  background: #0d1a29;
+  isolation: isolate;
+  font-size: clamp(13px, 1.03vw, 20px);
+}
+#field {
+  cursor: crosshair;
+}
+#game > *:not(#field, #squad, #skills, #stick) {
+  pointer-events: none;
+}
+.vignette {
+  background:
+    radial-gradient(ellipse farthest-corner, transparent 52%, #01021473),
+    linear-gradient(#04102260, transparent 17% 80%, #030915a3);
+}
+#flash {
+  background: radial-gradient(ellipse, transparent 51%, #df001ed9);
+  opacity: 0;
+}
+#game aside {
+  position: absolute;
+  text-shadow: 0 2px 4px #000;
+}
+#status {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  top: 4%;
+  left: 3%;
+  width: min(30%, 360px);
+}
+#status .frame {
+  position: relative;
+  border-radius: 50%;
+  width: 5.2em;
+  aspect-ratio: 1;
+  border: 2px solid var(--power);
+  box-shadow:
+    0 0 0 4px #07121c,
+    0 0 0 5px #ddd9;
+  background: #111;
+}
+.meter {
+  flex: 1;
+}
+.meter > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.31em;
+}
+.meter strong {
+  font-size: 1.3em;
+}
+.meter small {
+  font-size: 1em;
+}
+.bar {
+  height: 0.95em;
+  background: #080e16eb;
+  border: 2px solid #121628;
+  outline: 1px solid #efcb8999;
+  transform: skew(-15deg);
+  margin-top: 0.32em;
+}
+.bar:last-child:not(#boss .bar) {
+  height: 0.64em;
+}
+.bar i,
+.enemy i {
+  display: block;
+  height: 100%;
+  transition: width 0.17s;
+}
+#life {
+  background: linear-gradient(0deg, #99942e, #ffdf85);
+}
+#energy {
+  background: var(--power);
+}
+#quest {
+  top: calc(6.5% + 50px);
+  right: 3%;
+  direction: rtl;
+  padding: 0.38em 0.84em 0.45em 3em;
+  background: linear-gradient(-90deg, #030918bc, transparent);
+  border-right: 2px solid var(--gold);
+}
+#quest strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1.22em;
+}
+#quest span {
+  display: block;
+  margin: 0.3em 0;
+}
+#tally {
+  font-size: 0.85em;
+  color: #d6dfee;
+}
+#boss {
+  position: absolute;
+  width: 31vw;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 5px black;
+  font-size: 1.18em;
+}
+#boss .bar {
+  height: 0.8em;
+}
+#boss i,
+.enemy i {
+  background: #e9303a;
+}
+#squad {
+  position: absolute;
+  left: 3.5%;
+  bottom: 6%;
+  gap: 1.38em;
+  font-size: 0.92em;
+}
+.faces kbd,
+#skills kbd {
+  position: absolute;
+  bottom: -0.76em;
+  font-size: 0.91em;
+  background: #051021;
+}
+#squad .chosen {
+  border-color: var(--power);
+  box-shadow: 0 0 12px var(--power);
+}
+#squad .chosen:after {
+  border-color: var(--power);
+}
+#squad .chosen:before {
+  display: none;
+}
+.faces .out {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+#skills {
+  display: flex;
+  align-items: end;
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  gap: 1.27em;
+}
+#skills button {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-shadow: 0 2px 4px black;
+  color: var(--power);
+}
+#skills button div {
+  position: relative;
+  border: 1px solid;
+  box-shadow:
+    0 0 0 3px #051021,
+    0 0 0 4px #ffffff55,
+    0 0 17px #001;
+  display: grid;
+  place-items: center;
+  width: 4.05em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#162f45, #000d1c);
+}
+#skills button:last-child div {
+  width: 5.15em;
+}
+#skills button:nth-child(1),
+#skills button:last-child {
+  color: #ffedc5;
+}
+#skills .waiting svg {
+  opacity: 0.22;
+}
+#skills strong {
+  position: absolute;
+  color: white;
+  font-size: 1.23em;
+}
+#skills small {
+  margin-top: 1.3em;
+  color: white;
+  font-size: 0.91em;
+}
+#skills kbd {
+  bottom: 1.6em;
+}
+#skills button:active {
+  filter: brightness(1.65);
+}
+#story,
+#alert,
+#hint,
+#combo {
+  position: absolute;
+  pointer-events: none;
+  text-align: center;
+  color: #fff;
+  transition: opacity 0.4s;
+  direction: rtl;
+  text-shadow:
+    0 2px 6px #020511,
+    0 0 15px #060813;
+}
+#story,
+#hint,
+#alert {
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #061124cc 29% 71%, transparent);
+}
+#story {
+  bottom: 13%;
+  width: min(54%, 630px);
+  padding: 0.5em 2em;
+}
+#story small {
+  color: var(--gold);
+  font-size: 0.98em;
+}
+#story h2 {
+  font-size: 1.9em;
+  margin: 0.06em;
+}
+#story p {
+  margin: 0.14em 0 0.35em;
+  font-size: 1.02em;
+}
+#hint {
+  bottom: 5%;
+  padding: 0.5em 3em;
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+#alert {
+  top: 20%;
+  padding: 0.25em 3em;
+  font-size: 1.42em;
+  font-weight: 820;
+  color: var(--gold);
+  white-space: nowrap;
+}
+#combo {
+  top: 38%;
+  left: 5%;
+  font-size: 1.75em;
+  font-weight: 850;
+  color: var(--gold);
+  transform: rotate(-5deg);
+}
+.enemy,
+.damage,
+.beacon {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  text-shadow:
+    0 2px 4px #000,
+    1px 1px 1px #000;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 800;
+  direction: rtl;
+}
+.enemy {
+  font-size: 0.85em;
+  width: 5.8em;
+}
+.enemy div {
+  height: 5px;
+  background: #16101f;
+  border: 1px solid #230510;
+}
+.enemy.attack span {
+  color: #ff777a;
+}
+.damage {
+  font-size: 1.72em;
+  z-index: 2;
+}
+.beacon {
+  font-size: 1.08em;
+  color: #fff4d3;
+}
+.beacon b {
+  display: block;
+  font-size: 1.58em;
+  color: #ffcc65;
+  line-height: 1;
+}
+.beacon.edge b {
+  font-size: 0;
+}
+.beacon.edge b:after {
+  content: '▲';
+  display: block;
+  font-size: 24px;
+  transform: rotate(var(--angle));
+}
+#stick {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 800px) {
+  #squad {
+    bottom: auto;
+    top: calc(5% + 5.5em);
+    font-size: 0.78em;
+  }
+  #squad kbd,
+  #skills kbd,
+  #hint {
+    display: none;
+  }
+  #stick {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 7%;
+    left: 6%;
+    width: clamp(90px, 21vmin, 156px);
+    aspect-ratio: 1;
+    border: 1px solid #ffffff99;
+    border-radius: 50%;
+    background: #0a193880;
+    touch-action: none;
+  }
+  #stick div {
+    width: 39%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffeccbaa;
+    border: 1px solid #fff;
+  }
+  #skills {
+    gap: 1.12em;
+  }
+  #skills small {
+    margin-top: 0.7em;
+  }
+  #story {
+    bottom: 24%;
+  }
+}
+@media (max-width: 800px), (max-height: 540px) {
+  #game {
+    font-size: 11px;
+  }
+  #status .frame {
+    width: 4em;
+  }
+  #status {
+    width: 28%;
+  }
+  #quest {
+    top: calc(5% + 39px);
+    padding-right: 8px;
+  }
+  #quest strong {
+    font-size: 1.1em;
+  }
+  #quest span {
+    max-width: 17em;
+  }
+  #quest svg {
+    width: 14px;
+  }
+  #tally {
+    display: none;
+  }
+  #story {
+    bottom: 23%;
+    padding: 0.3em 1em;
+  }
+  #story h2 {
+    font-size: 1.3em;
+  }
+  #alert {
+    font-size: 1.2em;
+    top: 15%;
+  }
+  #skills svg {
+    width: 55%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #status {
+    width: 46%;
+  }
+  #quest {
+    top: 11%;
+    max-width: 46%;
+  }
+  #story {
+    width: 93%;
+    bottom: 24%;
+  }
+  #skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.86em;
+  }
+  #boss {
+    top: 21%;
+    width: 60%;
+  }
+  #alert {
+    top: 30%;
+  }
+  #squad {
+    left: 5%;
+  }
+}
+#cutin {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: min(38vw, 610px);
+  height: 14%;
+  padding-left: 3vw;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #010415fc 5%, #060c15b0 42%, transparent 62%),
+    var(--art) 94% 15%/186% auto;
+  clip-path: polygon(
+    0 8%,
+    91% 2%,
+    86% 10%,
+    100% 6%,
+    90% 30%,
+    95% 27%,
+    87% 76%,
+    99% 81%,
+    84% 88%,
+    89% 90%,
+    0 100%
+  );
+  opacity: 0;
+  color: #fff;
+  font-size: 1.8em;
+  font-weight: 900;
+  text-shadow: 0 0 14px var(--power);
+}
+@media (max-width: 600px) {
+  #cutin {
+    top: 32%;
+    width: 75%;
+    height: 9%;
+  }
+}
+#squad button:not(.chosen) {
+  border: 0;
+  background: conic-gradient(var(--element) var(--health), #091324 0);
+}
+#squad button:not(.chosen) span {
+  inset: 3px;
+  box-shadow: 0 0 0 1px #080f1a;
+}
+
+#story,
+#alert {
+  background: none;
+  isolation: isolate;
+}
+#story::before,
+#alert::before {
+  content: '';
+  inset: -17% -6%;
+  position: absolute;
+  z-index: -1;
+  background: linear-gradient(95deg, #06081855, #0c0a21e8 26%, #0c0b20ee 74%, #03051c66);
+  mask: var(--ink) center/100% 100% no-repeat;
+}
+#story small::before,
+#story small::after {
+  content: '';
+  display: inline-block;
+  width: 2.25em;
+  vertical-align: middle;
+  height: 1px;
+  margin: 0 0.65em;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+#story small::before {
+  transform: rotate(180deg);
+}
+#quest {
+  background: linear-gradient(-90deg, #0b0920f2, #16132cbe 62%, transparent);
+}
+#skills button div::after {
+  content: '';
+  position: absolute;
+  inset: -0.42em;
+  border-radius: 50%;
+  border-top: 2px solid currentColor;
+  border-left: 1px solid currentColor;
+  transform: rotate(-28deg);
+  opacity: 0.83;
+}

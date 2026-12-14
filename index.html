@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+    <meta name="theme-color" content="#06101e"/>
+    <title>KAGE · تیغهٔ شب</title>
+    <link rel="icon" href="/mark.svg"/>
+    <link rel="preload" href="/art/ren.webp" as="image" />
+  </head>
+  <body>
+    <main id="title">
+      <div id="covers"></div>
+      <div class="shade"></div>
+      <canvas id="wind"></canvas>
+      <section id="start">
+        <img src="/art/logo.webp" id="logo" alt="KAGE" draggable="false"/>
+        <div id="subtitle" dir="ltr"><i></i>BLADE OF NIGHT<i></i></div>
+        <nav id="menu"></nav>
+      </section>
+      <div id="choose"><div id="identity"></div><div class="faces" id="cast" dir="ltr"></div></div>
+      <div id="hotkeys"><kbd>↑</kbd><kbd>↓</kbd>حرکت<span></span><kbd>Enter</kbd>انتخاب</div>
+    </main>
+    <section id="game" hidden>
+      <div id="field"></div>
+      <div class="vignette"></div>
+      <div id="flash"></div>
+      <div id="markers"></div>
+      <aside id="status"></aside>
+      <aside id="quest"></aside>
+      <div id="boss" hidden></div>
+      <div id="alert"></div>
+      <div id="story"></div>
+      <div id="combo"></div>
+      <div id="cutin"></div>
+      <div id="squad" class="faces" dir="ltr"></div>
+      <div id="skills" dir="ltr"></div>
+      <div id="stick"><div></div></div>
+      <div id="quick"></div>
+      <div id="hint"></div>
+    </section>
+    <div id="tools"></div>
+    <div id="overlay" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
